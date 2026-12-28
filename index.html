@@ -2,27 +2,158 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#100e19">
-<title>Anime Companion</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090914">
+
+  <title>Anime Companion</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-<header>✦ Anime Companion</header>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <div class="ambient ambient-three"></div>
 
-<section id="characters"></section>
+  <div class="app-shell">
 
-<main id="chat"></main>
+    <!-- TOP NAVIGATION -->
+    <header class="topbar glass">
+      <div class="brand">
+        <div class="brand-icon">✦</div>
+        <div>
+          <h1>Anime Ai Companion</h1>
+          <span>Your personal AI companions</span>
+        </div>
+      </div>
 
-<div id="typing"></div>
+      <button id="voice-toggle" class="icon-button" title="Toggle voice">
+        <span>🔊</span>
+      </button>
+    </header>
 
-<footer>
-<input id="input" placeholder="Talk to your character...">
-<button id="send">Send</button>
-</footer>
+    <!-- CHARACTER SELECTOR -->
+    <section class="character-section">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">YOUR COMPANIONS</span>
+          <h2>Characters</h2>
+        </div>
+        <span class="online-indicator">● ONLINE</span>
+      </div>
 
-<script src="app.js"></script>
+      <section id="characters" class="character-list glass">
+      </section>
+    </section>
+
+    <!-- CHARACTER DISPLAY -->
+    <section class="stage-card glass">
+
+      <div class="stage-glow"></div>
+
+      <div class="stage-label">
+        <span class="live-dot"></span>
+        LIVE CHARACTER
+      </div>
+
+      <div id="character-stage">
+        <canvas id="live2dCanvas"></canvas>
+      </div>
+
+      <div class="stage-bottom">
+        <div>
+          <span class="eyebrow">NOW TALKING TO</span>
+          <h2 id="stageCharacterName">Your Companion</h2>
+        </div>
+
+        <button id="test-voice" class="glass-button">
+          ♫ Test Voice
+        </button>
+      </div>
+
+    </section>
+
+    <!-- CHAT -->
+    <section class="chat-card glass">
+
+      <div class="chat-header">
+        <div>
+          <span class="eyebrow">CONVERSATION</span>
+          <h2>Messages</h2>
+        </div>
+
+        <span class="chat-status">● Active</span>
+      </div>
+
+      <main id="chat">
+      </main>
+
+      <div id="typing"></div>
+
+      <!-- MESSAGE INPUT -->
+      <footer class="composer glass-inner">
+
+        <button id="mic" class="composer-icon" title="Microphone">
+          🎤
+        </button>
+
+        <input
+          id="input"
+          type="text"
+          placeholder="Talk to your character..."
+          autocomplete="off"
+        >
+
+        <button id="send" class="send-button" title="Send message">
+          ➤
+        </button>
+
+      </footer>
+
+    </section>
+
+    <!-- CAMERA -->
+    <section class="camera-section">
+      <button class="camera-button glass" onclick="openCamera()">
+        📷 Let your companion see
+      </button>
+    </section>
+
+  </div>
+
+  <!-- CAMERA PANEL -->
+  <div id="cameraPanel" class="camera-overlay" style="display:none;">
+
+    <div class="camera-card glass">
+
+      <h2>Camera</h2>
+
+      <video id="cameraPreview" autoplay playsinline></video>
+
+      <div class="camera-controls">
+        <button onclick="capturePhoto()" class="send-button">
+          Take Photo
+        </button>
+
+        <button onclick="closeCamera()" class="glass-button">
+          Close
+        </button>
+      </div>
+
+      <canvas id="cameraCanvas" style="display:none;"></canvas>
+
+    </div>
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/pixi.js@7.4.2/dist/pixi.min.js"></script>
+  <script src="app.js"></script>
+
 </body>
 </html>
